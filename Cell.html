@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresher Job Requirements Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sticky Header */
+  header {
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centers content */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header a {
+  position: absolute;
+  left: 20px; /* keeps Main Menu at left */
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+header img {
+  height: 50px;
+  border-radius: 8px;
+}
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin: 20px 0;
+    }
+
+    /* Search Bar */
+    #searchBar {
+      width: 80%;
+      display: block;
+      margin: 0 auto 20px auto;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    /* Table */
+    table {
+      width: 95%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background: #007bff;
+      color: white;
+      position: sticky;
+      top: 70px;
+      z-index: 999;
+    }
+    td a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    td a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <a href="Placement.html">Main Menu</a>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgP7kRHglfsitTJ9OlbGKxg3Li-jjqkuiGg&s" alt="logo">
+  </header>
+
+  <h2>Welcome Developers</h2>
+
+  <!-- Search Bar -->
+  <input type="text" id="searchBar" placeholder="🔍 Search for a company, domain, or role...">
+
+  <!-- Job Requirement Table -->
+  <table id="jobTable">
+    <tr>
+      <th>Company</th>
+      <th>Domain</th>
+      <th>Common Fresher Roles</th>
+      <th>Requirements</th>
+    </tr>
+
+    <!-- IT Services -->
+    <tr><td><a href="https://www.tcs.com/careers" target="_blank">TCS</a></td><td>IT Services</td><td>System Engineer</td><td>B.E/B.Tech/MCA, 60%+, C/Java/Python, SQL, Communication</td></tr>
+    <tr><td><a href="https://careers.infosys.com/" target="_blank">Infosys</a></td><td>IT Services</td><td>System Engineer</td><td>B.Tech/MCA, 60%+, Java/Python, DBMS, Communication</td></tr>
+    <tr><td><a href="https://careers.wipro.com/" target="_blank">Wipro</a></td><td>IT Services</td><td>Project Engineer</td><td>B.E/B.Tech, 60%+, Programming basics, Aptitude</td></tr>
+    <tr><td><a href="https://careers.cognizant.com/" target="_blank">Cognizant</a></td><td>IT Services</td><td>Programmer Analyst</td><td>B.E/B.Tech, 60%+, Java/.NET/Testing knowledge</td></tr>
+    <tr><td><a href="https://www.accenture.com/in-en/careers" target="_blank">Accenture</a></td><td>Consulting IT</td><td>Associate Software Engineer</td><td>Any graduate in CS/IT, SQL, Java, Problem-solving</td></tr>
+    <tr><td><a href="https://www.capgemini.com/careers/" target="_blank">Capgemini</a></td><td>IT Consulting</td><td>Analyst/Engineer</td><td>60%+, Java, SQL, Cloud basics</td></tr>
+
+    <!-- Product Companies -->
+    <tr><td><a href="https://careers.microsoft.com/" target="_blank">Microsoft</a></td><td>Product</td><td>SDE-1</td><td>DSA, CS Fundamentals, Projects, 7+ CGPA</td></tr>
+    <tr><td><a href="https://careers.google.com/" target="_blank">Google</a></td><td>Product</td><td>SDE, Analyst</td><td>Problem-solving, Competitive coding, System design basics</td></tr>
+    <tr><td><a href="https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced" target="_blank">Adobe</a></td><td>Product</td><td>SDE</td><td>Strong CS, OOPS, Algorithms, Good projects</td></tr>
+    <tr><td><a href="https://www.oracle.com/corporate/careers/" target="_blank">Oracle</a></td><td>Product</td><td>Software Engineer</td><td>Java, DBMS, Cloud, Strong academics</td></tr>
+
+    <!-- Startups -->
+    <tr><td><a href="https://careers.swiggy.com/" target="_blank">Swiggy</a></td><td>Startup</td><td>Full Stack Developer</td><td>JS/React/Node, DB basics, Projects</td></tr>
+    <tr><td><a href="https://www.zomato.com/careers" target="_blank">Zomato</a></td><td>Startup</td><td>Developer / Analyst</td><td>Python/SQL, Analytical skills</td></tr>
+    <tr><td><a href="https://www.olacabs.com/careers" target="_blank">Ola</a></td><td>Startup</td><td>App Developer</td><td>Java/Kotlin/Flutter, DBMS</td></tr>
+    <tr><td><a href="https://careers.meesho.com/" target="_blank">Meesho</a></td><td>Startup</td><td>Software Engineer</td><td>DSA, Web Dev frameworks, Internships</td></tr>
+
+    <!-- Consulting/Finance -->
+    <tr><td><a href="https://www2.deloitte.com/global/en/careers.html" target="_blank">Deloitte</a></td><td>Consulting</td><td>Analyst</td><td>Any graduate, Excel/PowerPoint, Analytical & communication</td></tr>
+    <tr><td><a href="https://home.kpmg/xx/en/home/careers.html" target="_blank">KPMG</a></td><td>Consulting</td><td>Associate/Analyst</td><td>Business/Finance/IT, Excel, Communication</td></tr>
+    <tr><td><a href="https://www.ey.com/en_in/careers" target="_blank">EY</a></td><td>Consulting</td><td>Analyst</td><td>Business analytics, Finance basics</td></tr>
+    <tr><td><a href="https://www.pwc.com/gx/en/careers.html" target="_blank">PwC</a></td><td>Consulting</td><td>Associate</td><td>MBA/BBA, Strong analytical skills</td></tr>
+    <tr><td><a href="https://www.hdfcbank.com/personal/about-us/careers" target="_blank">HDFC Bank</a></td><td>Banking</td><td>Associate</td><td>B.Com/MBA, MS Excel, Finance knowledge</td></tr>
+    <tr><td><a href="https://www.icicicareers.com/" target="_blank">ICICI Bank</a></td><td>Banking</td><td>Probationary Officer</td><td>Graduates/MBA, Customer service</td></tr>
+    <tr><td><a href="https://careers.jpmorgan.com/" target="_blank">JP Morgan</a></td><td>Banking/Finance</td><td>Analyst</td><td>Finance/Analytics, Excel, SQL</td></tr>
+
+    <!-- Non-Tech -->
+    <tr><td><a href="https://careers.byjus.com/" target="_blank">Byju’s</a></td><td>EdTech/Sales</td><td>BDA</td><td>Any degree, Strong communication, Persuasion</td></tr>
+    <tr><td><a href="https://www.genpact.com/careers" target="_blank">Genpact</a></td><td>BPO/KPO</td><td>Process Executive</td><td>Any graduate, English proficiency, Typing speed</td></tr>
+    <tr><td><a href="https://careers.concentrix.com/" target="_blank">Concentrix</a></td><td>BPO</td><td>Customer Support</td><td>12th/Graduate, English, Communication</td></tr>
+    <tr><td><a href="https://www.hul.co.in/careers/" target="_blank">HUL</a></td><td>FMCG</td><td>Sales/Marketing Associate</td><td>MBA preferred, Communication, Willingness to travel</td></tr>
+    <tr><td><a href="https://www.itcportal.com/careers" target="_blank">ITC</a></td><td>FMCG</td><td>Sales Executive</td><td>Graduates, Strong interpersonal skills</td></tr>
+  </table>
+
+  <!-- JavaScript for Search -->
+  <script>
+    const searchBar = document.getElementById("searchBar");
+    const table = document.getElementById("jobTable");
+    const rows = table.getElementsByTagName("tr");
+
+    searchBar.addEventListener("keyup", function() {
+      const filter = searchBar.value.toLowerCase();
+      for (let i = 1; i < rows.length; i++) {
+        let cells = rows[i].getElementsByTagName("td");
+        let match = false;
+        for (let j = 0; j < cells.length; j++) {
+          if (cells[j].innerText.toLowerCase().includes(filter)) {
+            match = true;
+            break;
+          }
+        }
+        rows[i].style.display = match ? "" : "none";
+      }
+    });
+  </script>
+
+</body>
+</html>

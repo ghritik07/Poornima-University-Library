@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    html, body {
+      height: 100%;
+    }
+    body {
+      background: url('https://poornima.edu.in/assets/images/infrastructure/Central%20Library/centrallibrary10.webp') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+    }
+    body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      z-index: 0;
+    }
+    header, h3, form {
+      position: relative;
+      z-index: 1;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      background-color: rgba(0, 0, 128, 0.6);
+    }
+    header a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    h3 {
+      margin-top: 50px;
+      text-align: center;
+      color: #0b0b3b;
+    }
+    form {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 30px;
+      background: rgba(255, 182, 193, 0.85);
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 128, 0.3);
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      color: #001f4d;
+      margin-bottom: 8px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: calc(100% - 40px);
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .password-container {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .password-container button {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #001f4d;
+    }
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #4169e1;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #1e40af;
+    }
+    @media (max-width: 500px) {
+      form {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">Home</a>
+    <a href="Poornima.html">Info</a>
+  </header>
+
+  <h3>Enter Login Credentials</h3>
+
+  <form id="loginForm">
+    <label for="username">Enter Username:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Enter Password:</label>
+    <div class="password-container">
+      <input type="password" id="password" name="password" required>
+      <button type="button" id="togglePassword">👁</button>
+    </div>
+
+    <input type="submit" value="Login">
+  </form>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById("togglePassword").addEventListener("click", function () {
+      const passwordField = document.getElementById("password");
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        this.textContent = "🙈"; // change icon
+      } else {
+        passwordField.type = "password";
+        this.textContent = "👁"; // change icon back
+      }
+    });
+
+    // Fake login check
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault(); // prevent actual submit
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Example: hardcoded credentials (you can replace with your own)
+      const validUser = "admin";
+      const validPass = "12345";
+
+      if (username === validUser && password === validPass) {
+        alert("Login Successful ✅");
+        window.location.href = "Data.html"; 
+      } else {
+        alert("❌ Invalid Username or Password!");
+      }
+    });
+  </script>
+</body>
+</html>

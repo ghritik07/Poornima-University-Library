@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS/IT Placement Roadmap</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        min-height: 100vh;
+        background: url('myphoto.jpg') no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+    }
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: -1;
+    }
+    header {
+        padding: 2rem 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        position: relative;
+        margin-bottom: 2rem;
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #fa97d7 0%, #7b99fc 100%);
+    }
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+    }
+    .header-center {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    header a {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    header a:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    header h2 {
+        color: white;
+        font-size: 2.5rem;
+        text-align: center;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        font-weight: bold;
+        margin: 0;
+        letter-spacing: 1px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .roadmap-header {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .roadmap-header h1 { color: #667eea; font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .roadmap-header p { color: #444; font-size: 1.1rem; }
+    .priority-badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 1rem; }
+    .priority-high { background: #ff6b6b; color: white; }
+    .priority-medium { background: #ffd93d; color: #333; }
+    .section {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        margin-bottom: 2rem;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    .section:hover { transform: translateY(-5px); }
+    .section h2 { color: #667eea; font-size: 1.8rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem; }
+    .section h3 { color: #764ba2; font-size: 1.3rem; margin: 1.5rem 0 1rem 0; }
+    .topics-list { background: rgba(248, 249, 255, 0.85); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; }
+    .topics-list ul { list-style: none; padding-left: 0; }
+    .topics-list li { padding: 0.5rem 0; border-bottom: 1px solid #e0e6ff; position: relative; padding-left: 1.5rem; }
+    .topics-list li:before { content: "▶"; color: #667eea; position: absolute; left: 0; }
+    .topics-list li:last-child { border-bottom: none; }
+    .resources { background: rgba(232, 245, 232, 0.9); backdrop-filter: blur(8px); padding: 1rem; border-radius: 8px; border-left: 4px solid #4caf50; }
+    .resources a { color: #2e7d32; text-decoration: none; font-weight: bold; }
+    .resources a:hover { text-decoration: underline; }
+    .timeline { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(12px); padding: 2rem; border-radius: 15px; margin: 2rem 0; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+    .timeline h2 { color: #667eea; text-align: center; margin-bottom: 2rem; font-size: 2rem; }
+    .timeline-item { display: flex; margin-bottom: 1.5rem; align-items: center; }
+    .timeline-period { background: #667eea; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; min-width: 120px; text-align: center; margin-right: 1rem; }
+    .timeline-content { flex: 1; background: rgba(248, 249, 255, 0.9); border-radius: 10px; padding: 1rem; }
+    .highlight { background: #fff3cd; padding: 0.2rem 0.4rem; border-radius: 4px; font-weight: bold; }
+    .pattern-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .pattern-category { background: rgba(248, 249, 255, 0.85); padding: 1rem; border-radius: 10px; border-left: 4px solid #667eea; }
+    .comparison-table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: rgba(255, 255, 255, 0.9); border-radius: 10px; overflow: hidden; backdrop-filter: blur(8px); }
+    .comparison-table th, .comparison-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #ddd; }
+    .comparison-table th { background: #667eea; color: white; }
+    .footer { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); padding: 2rem; border-radius: 15px; text-align: center; margin: 2rem 0; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+    @media (max-width: 768px) {
+        .container { padding: 0 1rem; }
+        .roadmap-header h1 { font-size: 2rem; }
+        .timeline-item { flex-direction: column; text-align: center; }
+        .timeline-period { margin-bottom: 1rem; margin-right: 0; }
+        header { min-height: 120px; padding: 1rem 0.5rem; }
+        header h2 { font-size: 1.8rem; }
+        .header-content { flex-direction: column; gap: 1rem; }
+        .header-center { order: -1; }
+    }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a href="Placement.html">Main Menu</a>
+        <div class="header-center">
+            <h2><i>Welcome Developers</i></h2>
+        </div>
+        <div style="width: 150px;"></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="roadmap-header">
+        <h1>CS/IT Placement Roadmap</h1>
+        <p>Strategic approach covering technical and non-technical areas for successful campus placements</p>
+    </div>
+
+    <!-- 1. Programming Languages -->
+    <div class="section">
+        <h2>1. Programming Languages</h2>
+        <div class="priority-badge priority-high">Priority: High</div>
+        <div class="topics-list">
+            <h3>Core Languages to Master:</h3>
+            <ul>
+                <li><span class="highlight">C Language</span> - Foundation of programming</li>
+                <li><span class="highlight">Object-Oriented Programming</span> - C++, Java, Python</li>
+                <li>Focus on syntax, concepts, and problem-solving</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a> - Tutorials and concepts</li>
+                <li><a href="https://www.learncpp.com/" target="_blank">Learn C++</a> - C++ tutorials</li>
+                <li><a href="https://www.learnjavaonline.org/" target="_blank">Learn Java Online</a> - Java practice</li>
+                <li><a href="https://www.learnpython.org/" target="_blank">Learn Python</a> - Python tutorials</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. DSA -->
+    <div class="section">
+        <h2>2. Data Structures and Algorithms (DSA)</h2>
+        <div class="priority-badge priority-high">Priority: High</div>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>Arrays, Linked Lists, Stacks, Queues</li>
+                <li>Trees, Heaps, Hashing</li>
+                <li>Sorting and Searching algorithms (Merge Sort, Quick Sort, Binary Search)</li>
+                <li>Graphs (BFS, DFS, Shortest Path Algorithms)</li>
+                <li>Dynamic Programming (Knapsack, LCS, etc.)</li>
+                <li>Greedy Algorithms, Backtracking</li>
+                <li>Time & Space Complexity analysis (Big O notation)</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a></li>
+                <li><a href="https://leetcode.com/" target="_blank">LeetCode</a></li>
+                <li><a href="https://www.hackerrank.com/" target="_blank">HackerRank</a></li>
+                <li><a href="https://codeforces.com/" target="_blank">Codeforces</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. Operating Systems -->
+    <div class="section">
+        <h2>3. Operating Systems (OS)</h2>
+        <div class="priority-badge priority-medium">Priority: Medium to High</div>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>Processes and Threads</li>
+                <li>Memory Management (Paging, Segmentation)</li>
+                <li>File Systems, Disk Management</li>
+                <li>Synchronization (Locks, Semaphores, Deadlock)</li>
+                <li>CPU Scheduling Algorithms</li>
+                <li>Virtual Memory, Paging, Segmentation</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.os-book.com/" target="_blank">Operating System Concepts</a> - Silberschatz</li>
+                <li><a href="https://nptel.ac.in/courses/106105187" target="_blank">NPTEL OS Course</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. DBMS -->
+    <div class="section">
+        <h2>4. Database Management Systems (DBMS)</h2>
+        <div class="priority-badge priority-medium">Priority: Medium</div>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>SQL Queries (Join, Group By, Aggregate Functions)</li>
+                <li>Normalization, Entity-Relationship (ER) Model</li>
+                <li>Transactions and Concurrency Control</li>
+                <li>Indexing, Hashing</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.korthdbms.com/" target="_blank">Database Management Systems by Korth</a></li>
+                <li><a href="https://sqlzoo.net/" target="_blank">SQLZoo</a></li>
+                <li><a href="https://leetcode.com/problemset/database/" target="_blank">LeetCode SQL section</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. Computer Networks -->
+    <div class="section">
+        <h2>5. Computer Networks</h2>
+        <div class="priority-badge priority-medium">Priority: Medium</div>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>OSI & TCP/IP Model</li>
+                <li>Protocols (HTTP, TCP, UDP, IP, etc.)</li>
+                <li>Routing and Switching</li>
+                <li>DNS, DHCP, VPN</li>
+                <li>Network Security Basics</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.kurose.com/" target="_blank">Computer Networking by Kurose</a></li>
+                <li><a href="https://nptel.ac.in/courses/106105196" target="_blank">NPTEL Networking Course</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6. System Design -->
+    <div class="section">
+        <h2>6. System Design</h2>
+        <div class="priority-badge priority-medium">Priority: Medium to High</div>
+        <p><span class="highlight">System Design interviews are common in top companies like Google, Amazon, Microsoft.</span></p>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>Designing scalable systems (Load balancing, Caching, Distributed Databases)</li>
+                <li>CAP Theorem</li>
+                <li>Microservices Architecture</li>
+                <li>REST APIs, Databases, and Data Consistency</li>
+                <li>Real-world case studies (URL shortening, chat app)</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.systemdesigninterview.com/" target="_blank">System Design Interview by Alex Xu</a></li>
+                <li><a href="https://www.youtube.com/c/GauravSen" target="_blank">Gaurav Sen YouTube</a></li>
+                <li><a href="https://www.youtube.com/c/TechDummies" target="_blank">Tech Dummies YouTube</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. Development Skills -->
+    <div class="section">
+        <h2>7. Development Skills</h2>
+        <div class="priority-badge priority-medium">Priority: Medium</div>
+        <div class="topics-list">
+            <h3>Topics to Cover:</h3>
+            <ul>
+                <li>Web Development (HTML, CSS, JavaScript, React, Node.js)</li>
+                <li>Object-Oriented Design & Development (Java, Python, C++)</li>
+                <li>Version Control (Git/GitHub)</li>
+                <li>Basic understanding of Cloud Platforms (AWS, Azure, Google Cloud)</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.freecodecamp.org/" target="_blank">FreeCodeCamp</a></li>
+                <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a></li>
+                <li><a href="https://reactjs.org/docs/getting-started.html" target="_blank">React Docs</a></li>
+                <li><a href="https://docs.github.com/" target="_blank">GitHub Docs</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. Mock Interviews -->
+    <div class="section">
+        <h2>8. Mock Interviews & Practice</h2>
+        <div class="priority-badge priority-high">Priority: High</div>
+        <p>Mock interviews will help you get used to time-bound coding challenges and interview format.</p>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.pramp.com/" target="_blank">Pramp</a></li>
+                <li><a href="https://interviewing.io/" target="_blank">Interviewing.io</a></li>
+                <li><a href="https://leetcode.com/mock-interview/" target="_blank">LeetCode Mock Interviews</a></li>
+                <li><a href="https://codesignal.com/" target="_blank">CodeSignal</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 9. Soft Skills -->
+    <div class="section">
+        <h2>9. Soft Skills</h2>
+        <div class="topics-list">
+            <h3>Key Areas:</h3>
+            <ul>
+                <li><strong>Communication:</strong> Explain your thought process clearly</li>
+                <li><strong>Problem-solving Approach:</strong> Discuss your approach and optimize solutions step-by-step</li>
+                <li><strong>Behavioral Interviews:</strong> Prepare using the STAR method</li>
+            </ul>
+        </div>
+        <div class="resources">
+            <strong>Resources:</strong>
+            <ul>
+                <li><a href="https://www.amazon.com/Cracking-Coding-Interview-Programming-Questions/dp/0984782850" target="_blank">Cracking the Coding Interview</a></li>
+                <li><a href="https://www.linkedin.com/learning/" target="_blank">LinkedIn Learning</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>Key Success Factors</h3>
+        <p><strong>Consistency and structured preparation are key to succeeding in campus placements.</strong></p>
+        <p>Balance coding with conceptual learning to be well-prepared for all rounds.</p>
+        <p>Stay updated with new technologies and industry trends!</p>
+    </div>
+</div>
+
+<footer style="text-align:center; padding:1rem; color:#fff;">© 2025 Placement Preparation Roadmap</footer>
+</body>
+</html>
